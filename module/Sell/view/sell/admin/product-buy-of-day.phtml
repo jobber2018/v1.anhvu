@@ -25,7 +25,7 @@ $this->headTitle($title);
     <div class="page-content-wrap">
         <div class="row">
             <div class="col-md-12">
-                <table class="table" id="tblProduct">
+                <table class="table table-hover" id="tblProduct">
                     <thead>
                     <tr>
                         <th>No.</th>
@@ -84,15 +84,29 @@ $this->headTitle($title);
         padding: .2em .4em;
         border-radius: .2em;
     }
+    .tr-selected{background-color: #0627b5 !important; color: white!important;}
+    .tr-selected a{color: white!important;}
+    .tr-selected .price{color: white!important;}
+    .tr-selected .popover{color: black!important;}
+    #tblProduct_wrapper .dt-layout-row {
+        justify-content: flex-start;
+    }
+    #tblProduct_wrapper .dt-layout-cell.dt-layout-end {
+        justify-content: flex-start;
+        margin-left: 0;
+        text-align: left;
+    }
+    .dt-input{width: 400px}
 </style>
 <script type="text/javascript" src="/joli/js/plugins/jquery/jquery.min.js"></script>
 <script type="text/javascript" src="/joli/js/plugins/jquery/jquery-ui.min.js"></script>
 
-<script type="text/javascript" src="//cdn.datatables.net/2.0.7/css/dataTables.dataTables.min.css"></script>
-<script type="text/javascript" src="//cdn.datatables.net/2.0.7/js/dataTables.min.js"></script>
+<script type="text/javascript" src="/joli/js/plugins/datatables/jquery.dataTables.2.1.8.min.js"></script>
+<link rel="stylesheet" type="text/css" href="/css/dataTables.dataTables.css"/>
 <script>
+    let table;
     $(document).ready(function () {
-        let table = new DataTable('#tblProduct',{
+        table = new DataTable('#tblProduct',{
             paging: false,
             pageLength:50,
             ordering: false,
@@ -101,6 +115,16 @@ $this->headTitle($title);
             // scrollX: true,
             language: {
                 searchPlaceholder: ""
+            }
+        }).on('click', 'tbody tr', (e) => {
+            let classList = e.currentTarget.classList;
+
+            if (classList.contains('tr-selected')) {
+                classList.remove('tr-selected');
+            }
+            else {
+                table.rows('.tr-selected').nodes().each((row) => row.classList.remove('tr-selected'));
+                classList.add('tr-selected');
             }
         });
         sortTable();
