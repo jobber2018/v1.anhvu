@@ -388,33 +388,7 @@ class AdminController extends SuldeAdminController
             unset($sellOrder, $grocery);
         }
         $this->entityManager->clear();
-        //print_r($customers);
-            /*$grocerys = $this->groceryManager->getVipCustomers();
-            foreach ($grocerys as $grocery) {
-                $orders = $grocery->getSellOrder();
-                $orderData=[];
-                if($orders){
-                    foreach ($orders as $orderItem) {
-                        $order=[
-                            'date'=>$orderItem->getCreatedDate()->format('Y-m-d'),
-                            'amount'=>$orderItem->getTotalAmountToPaid()
-                        ];
-                        $orderData[]=$order;
-                    }
-
-                    $customer=[
-                        'id' => $grocery->getId(),
-                        'name' => $grocery->getGroceryName(),
-                        'vip' => $grocery->getVip(),
-                        'credit' => $grocery->getCredit(),
-                        'price_sensitive' => $grocery->getPriceSensitive(),
-                        'orders'=>$orderData
-                    ];
-
-                    $customers[]=$customer;
-                }
-            }*/
-            return new JsonModel($this->topRiskCustomers($customers,20));
+        return new JsonModel($this->topRiskCustomers($customers,20));
         }
     }
 

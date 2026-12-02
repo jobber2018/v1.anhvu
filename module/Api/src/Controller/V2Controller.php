@@ -605,7 +605,7 @@ class V2Controller extends SuldeFrontController
         $product["weight"]=$productItem->getWeight();
         $product["code"]=$productItem->getCode();
         $product["label_name"]=$productItem->getLabelName();
-        $product["group_id"]=$productItem->getGroupId();
+        $product["group_id"]=$productItem->getGroupId()?$productItem->getGroupId():$productItem->getId();
         $product["description"]=$productItem->getNoteOrder();
         $product["exchange_unit"]=$productItem->getExchangeUnit();
 
