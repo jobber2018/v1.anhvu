@@ -328,8 +328,6 @@ class AdminController extends SuldeAdminController
                     }
                 }
 
-//                $sellOrder->setStatus(Define::_ORDER_PACKED_STATUS);
-//                $sellOrder->setPackNumber($packNumber);
                 $sellOrder->setApprovalCheckDate(new \DateTime());
                 $sellOrder->setApprovalCheckBy($user->getUsername());
 
@@ -346,5 +344,57 @@ class AdminController extends SuldeAdminController
             }
             return new JsonModel($result);
         }
+    }
+
+    public function missedScansAction(){
+
+        $request = $this->getRequest();
+        if($request->isPost()) {
+
+            $fDate = $request->getPost('fd', 0);
+            $tDate = $request->getPost('td', 0);
+            $dataType = $request->getPost('dt', 0);
+
+            if($fDate && $tDate){
+                $toDate=$tDate;
+                $fromDate=$fDate;
+            }else{
+                $fromDate=$toDate=date("Y-m-d");                
+                //$fromDate=date("Y-m-d", strtotime("first day of this month"));
+            }
+
+            $searchText = $dataType=='return'?'Trả lại':'Quét thiếu';
+
+            $result['status'] = 1;
+            try {
+                $missedScans = $this->sellCheckManager->getMissedScans($fromDate, $toDate,$searchText);
+                $products=array();
+                foreach ($missedScans as $item){
+                    $product['created_date']=Common::formatDateTime($item['created_date']);
+                    $product['product_id']=$item['product_id'];
+                    $product['name']=$item['name'];
+                    $product['code']=$item['code'];
+                    $product['weight']=$item['weight'];
+                    $product['inventory']=$item['inventory'];
+                    $product['unit_name']=$item['unit_name'];
+                    $product['number_change']=$item['number_change'];
+                    $product['note']=$item['note'];
+                    $product['inventory_check']=Common::formatDateTime($item['inventory_check']);
+                    $products[]=$product;
+                }
+                $result['products'] = $products;
+            }catch (\Exception $e) {
+                $result['status'] = 0;
+                $result['message'] = $e->getMessage();
+            }
+            return new JsonModel($result);
+        }
+
+        $fromDate=$toDate=date("Y-m-d");
+        //$fromDate=date("Y-m-d", strtotime("first day of this month"));
+        return new ViewModel([
+            'toDate'=>$toDate,
+            'fromDate'=>$fromDate
+            ]);
     }
 }

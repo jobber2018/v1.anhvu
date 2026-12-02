@@ -53,6 +53,12 @@ $this->headTitle($title);
                             <i class="fa fa-check-circle" style="font-size: 25pt; padding-top: 5px"></i>
                             <p style="padding-top: 5px; margin-bottom: 5px; font-weight: bold">Kiểm đơn</p>
                         </a>
+
+                        <a href="<?=$this->url('werehouse-admin',['action'=>'p-scan-list'])?>" class="btn btn-default">
+                            <i class="glyphicon glyphicon-barcode" style="font-size: 25pt; padding-top: 5px"></i>
+                            <p style="padding-top: 5px; margin-bottom: 5px; font-weight: bold">Scan nhập kho</p>
+                        </a>
+                    
                     <?php
                     }
                     ?>
