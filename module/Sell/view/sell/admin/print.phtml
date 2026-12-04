@@ -58,7 +58,7 @@ use Sulde\Service\Common\Common;
     </div>
     <div class="row">
         <div class="panel panel-default">
-            <div style="text-align: right; padding-right: 5px; padding-bottom: 5px;"><i><?=$this->sellOrder->getGrocery()->getGroceryCat()->getUser()->getFullname()?>: <?=date("H:i")?> Ngày <?=date("d")?> tháng <?=date("m")?> năm <?=date("Y")?></i></div>
+            <div style="text-align: right; padding-right: 5px; padding-bottom: 5px;"><i>Ngày <?=date("d")?> tháng <?=date("m")?> năm <?=date("Y")?></i></div>
             <div class="info-order">
                 <?php
                 $isProductDiscount = $this->sellOrder->isProductDiscount();
@@ -102,7 +102,7 @@ use Sulde\Service\Common\Common;
                             echo '<tr>';
                             echo '<td style="text-align: center">' . $sell->getProduct()->getSort() . '</td>';
                             echo '<td style="text-align: center">' . $sell->getProduct()->getSubCode() . '</td>';
-                            echo '<td>' . $sell->getProduct()->getName(). ' | '.$sell->getProduct()->getWeight(). '</td>';
+                            echo '<td>' . $sell->getProduct()->getName(). ' | '.$unitName .' '.$sell->getProduct()->getWeight(). '</td>';
 //                            echo '<td style="text-align: center">' . $sell->getProduct()->getWeight() . '</td>';
                             echo '<td style="text-align: center" class="'.$clsTip.'">' . $unitName . '</td>';
                             echo '<td style="text-align: center" class="'.$clsTip.'">' . $qty. '</td>';

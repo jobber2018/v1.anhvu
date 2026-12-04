@@ -135,7 +135,7 @@ $this->headTitle($title);
                     createdCell:function (td, cellData, rowData, row, col){
                         let url='<?=$this->url('product-admin',['action'=>'detail'])?>';
                         url+='/'+rowData[0].id;
-                        let name='<a href="'+url+'">'+cellData+' | '+rowData[0].weight+'</a>';
+                        let name='<a href="'+url+'">'+cellData+' | '+rowData[0].unit_name+' '+rowData[0].weight+'</a>';
                         name+='<small class="help-block font-small text-info">QC:'+rowData[0].pack_unit+' | Đơn vị: '+rowData[0].unit_name+'</small>';
                         name+='<small class="help-block font-small text-secondary">Kiểm gần nhất: '+rowData[0].inventory_check_date+'</small>';
                         $(td).html(name);
