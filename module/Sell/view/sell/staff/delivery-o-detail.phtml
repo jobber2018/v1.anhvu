@@ -119,6 +119,7 @@ $this->headTitle($title);
                         $i=1;
                         foreach ($this->sellOrderDetail as $sell){
                             $totalProductDiscount+=$sell->getDiscount();
+                            if($sell->getQuantity()>0){
                             ?>
                             <li href="#" class="list-group-item">
                                 <div class="d-flex w-100 justify-content-between">
@@ -157,6 +158,7 @@ $this->headTitle($title);
                                 </table>
                             </li>
                             <?php
+                            }
                         }
                         $isProductDiscount = $this->sellOrder->isProductDiscount();
                         $totalAmountToPaid=$total_order_price = $this->sellOrder->getTotalPrice();
